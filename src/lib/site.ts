@@ -194,9 +194,8 @@ export const partyBooking: {
 // the regular menu. /menu and the home page still show names and
 // descriptions only — the seasonal cards never printed a price.
 // `price` is what /order charges, same as the fall items. Brown
-// Butter Sage is $6.00 for the 6oz hot cappuccino; 12oz iced is the
-// existing $0.50 step up to the latte tier, applied on that item's
-// temperature choice. There is no cold-foam add-on price on the
+// Butter Sage is $6.50 for both the 6oz hot and the 12oz iced
+// cappuccino; the temperature choice carries no upcharge. There is no cold-foam add-on price on the
 // site, so sugar cookie cold foam is not given one.
 //
 // `id` is EXPLICIT and prefixed `winter-` on purpose: it is the cart
@@ -288,7 +287,7 @@ export const winterMenu: {
         {
           id: 'winter-brown-butter-sage-cappuccino',
           name: 'Brown Butter Sage Cappuccino (6oz hot or 12oz iced)',
-          price: '$6.00',
+          price: '$6.50',
           blurb: 'Housemade brown butter sage syrup + espresso + milk',
           image: '/images/winter/brown-butter-sage.svg',
           alt: 'Line-art emblem of a short hot cup, a tall iced glass, and a sage leaf.',
@@ -297,7 +296,7 @@ export const winterMenu: {
         {
           id: 'winter-simmer-pot-matcha',
           name: 'Simmer Pot Matcha',
-          price: '$5.50',
+          price: '$6.50',
           blurb: 'Housemade spiced cranberry orange syrup + milk + matcha',
           image: '/images/winter/simmer-pot-matcha.svg',
           alt: 'Line-art emblem of a matcha cup with cranberries and an orange slice.',
@@ -311,7 +310,7 @@ export const winterMenu: {
         {
           id: 'winter-banoffee-pie-yogurt-bowl',
           name: 'Banoffee Pie Yogurt Bowl',
-          price: '$10.00',
+          price: '$8.00',
           blurb:
             'Honey vanilla Greek yogurt + granola + caramelized bananas + dulce de leche + crumbled shortbread + shaved chocolate',
           image: '/images/winter/banoffee-yogurt-bowl.svg',

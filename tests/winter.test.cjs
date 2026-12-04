@@ -133,19 +133,19 @@ test('winter prices match the closest fall or regular items', () => {
   assert.equal(item('winter-gingerbread-latte').priceCents, 650);
   assert.equal(item('winter-peppermint-cuban-mocha').priceCents, 600);
   assert.equal(item('winter-sugar-cookie').priceCents, 650);
-  assert.equal(item('winter-simmer-pot-matcha').priceCents, 550);
-  assert.equal(item('winter-banoffee-pie-yogurt-bowl').priceCents, 1000);
+  assert.equal(item('winter-simmer-pot-matcha').priceCents, 650);
+  assert.equal(item('winter-banoffee-pie-yogurt-bowl').priceCents, 800);
   assert.equal(item('winter-rosemary-ham-sandwich').priceCents, 1100);
   const sage = item('winter-brown-butter-sage-cappuccino');
-  assert.equal(sage.priceCents, 600);
+  assert.equal(sage.priceCents, 650);
   assert.equal(sage.unpriced, undefined);
   const iced = sage.modifiers
     .find((g) => g.id === 'temp')
     .options.find((o) => o.value === 'Iced');
-  assert.equal(iced.priceCents, 50);
+  assert.equal(iced.priceCents, undefined);
   assert.equal(
     unitPriceCents(sage.priceCents, [
-      { groupId: 'temp', label: 'Hot or Iced', value: 'Iced', priceCents: 50 },
+      { groupId: 'temp', label: 'Hot or Iced', value: 'Iced' },
     ]),
     650,
   );

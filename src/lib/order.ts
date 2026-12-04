@@ -175,15 +175,13 @@ function drinkModifiers(name: string, blurb = ''): OrderModifierGroup[] {
 // options.
 //   latte  — espresso build: temperature, milk, flavor, extra shot.
 //   matcha — milk and no espresso: temperature, milk, flavor. No extra shot.
-// 6oz hot is the cappuccino price. 12oz iced steps up $0.50, the same
-// gap as cappuccino ($5.00) to latte ($5.50). Hot stays the free
-// default so a customer is not charged the larger size automatically.
+// 6oz hot and 12oz iced are the same price; neither option adds a charge.
 const CAPPUCCINO_TEMP: OrderModifierGroup = {
   id: 'temp',
   label: 'Hot or Iced',
   options: [
     { value: 'Hot', display: '6oz hot' },
-    { value: 'Iced', display: '12oz iced', priceCents: 50 },
+    { value: 'Iced', display: '12oz iced' },
   ],
 };
 
