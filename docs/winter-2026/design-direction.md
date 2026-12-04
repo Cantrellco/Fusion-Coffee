@@ -14,11 +14,11 @@ Cup and bowl silhouettes are shared: a short hot cup, a taller iced glass, and a
 | --- | --- |
 | cinnamon-roll-latte.svg | Hot cup, cinnamon-roll spiral, frosting drizzle |
 | gingerbread-latte.svg | Hot cup and a gingerbread figure |
-| peppermint-mocha.svg | Hot cup and a striped peppermint cane |
+| peppermint-mocha.svg | Hot cup and a clay-and-cream striped candy cane |
 | sugar-cookie.svg | Iced glass with cold foam and a sugar cookie |
 | brown-butter-sage.svg | Short hot cup, tall iced glass, sage leaf |
 | simmer-pot-matcha.svg | Matcha cup, cranberries and an orange slice |
-| banoffee-yogurt-bowl.svg | Bowl with banana, granola and chocolate |
+| banoffee-yogurt-bowl.svg | Bowl with banana slices, dulce drizzle, granola and chocolate rising over the rim |
 | rosemary-ham-sandwich.svg | Brioche bun, ham, arugula and a rosemary sprig |
 
 The ingredients are visual cues. The written recipe remains authoritative. Images are decorative, with empty alt and aria-hidden where the nearby name and recipe already convey their meaning.

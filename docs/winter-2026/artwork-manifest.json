@@ -5,7 +5,7 @@
     "subject": "Hot cup, cinnamon-roll spiral and frosting drizzle",
     "width": 128,
     "height": 128,
-    "bytes": 1076,
+    "bytes": 1060,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -16,7 +16,7 @@
     "subject": "Hot cup and a gingerbread figure",
     "width": 128,
     "height": 128,
-    "bytes": 1721,
+    "bytes": 1554,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -24,10 +24,10 @@
   {
     "name": "Peppermint Cuban / Peppermint Mocha",
     "file": "public/images/winter/peppermint-mocha.svg",
-    "subject": "Hot cup and a striped peppermint cane",
+    "subject": "Hot cup and a clay-and-cream striped candy cane",
     "width": 128,
     "height": 128,
-    "bytes": 1133,
+    "bytes": 1397,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -38,7 +38,7 @@
     "subject": "Iced glass with cold foam and a sugar cookie",
     "width": 128,
     "height": 128,
-    "bytes": 1127,
+    "bytes": 1125,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -49,7 +49,7 @@
     "subject": "Short hot cup, tall iced glass and a sage leaf",
     "width": 128,
     "height": 128,
-    "bytes": 1467,
+    "bytes": 1465,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -60,7 +60,7 @@
     "subject": "Matcha cup, cranberries and an orange slice",
     "width": 128,
     "height": 128,
-    "bytes": 1173,
+    "bytes": 1164,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
@@ -68,10 +68,10 @@
   {
     "name": "Banoffee Pie Yogurt Bowl",
     "file": "public/images/winter/banoffee-yogurt-bowl.svg",
-    "subject": "Yogurt bowl with banana, granola and chocolate",
+    "subject": "Bowl with banana slices, dulce drizzle, granola and chocolate over the rim",
     "width": 128,
     "height": 128,
-    "bytes": 1090,
+    "bytes": 2455,
     "format": "native SVG",
     "authorship": "Hand-built SVG",
     "visual_inspection": "128px and 64px artboard passed"
