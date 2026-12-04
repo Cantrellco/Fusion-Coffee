@@ -258,7 +258,8 @@ const merchItems = new Map<
  */
 function repriceCafeLine(line: CheckoutLine): number | null {
   const item = cafeItems.get(line.itemId);
-  if (!item) return null;
+  // Retired ids and winter rows with no shop price must not charge, including $0.
+  if (!item || item.unpriced) return null;
 
   const chosen: CartModifier[] = [];
   for (const m of line.modifiers ?? []) {

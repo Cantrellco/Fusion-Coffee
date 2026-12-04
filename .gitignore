@@ -66,3 +66,7 @@ docs/*
 # `/**` because git won't descend into an excluded dir to find file negations.
 !docs/fall-2026/
 !docs/fall-2026/**
+# …and the winter 2026 seasonal art manifest — provenance of the shipped
+# WinterMenu imagery. Same negation rules as the fall folder above.
+!docs/winter-2026/
+!docs/winter-2026/**

@@ -1,12 +1,13 @@
 // ============================================================
 // Orderable menu — the data the on-site Order page (/order) runs on.
 //
-// It is DERIVED from `fallMenu` + `regularMenu` (the same two menus shown on
+// It is DERIVED from `winterMenu` + `regularMenu` (the same two menus shown on
 // /menu), in the same order /menu presents them — seasonal first, then drinks,
 // breakfast, eats, sandwiches — so the order page can never drift from the menu
 // page: one source of truth. Prices are the listed prices, converted to integer
-// CENTS for exact math. (Seasonal prices are inferred, not printed — see the
-// FallItem block in site.ts.)
+// CENTS for exact math. Winter items omit `price` until the shop sets one —
+// see the WinterItem block in site.ts. Those rows stay visible and are marked
+// `unpriced` so they can never be added or charged at $0.
 //
 // ⚠️ WIRE-UP: when the live Square catalog is connected, THIS FILE is what gets
 // replaced — the build step will map Square's CatalogItem / CatalogItemVariation
@@ -15,7 +16,7 @@
 // day (the Orders API needs it to build a real order); it is null until then.
 // ============================================================
 
-import { regularMenu, fallMenu, type FallBuild } from './site';
+import { regularMenu, winterMenu, type WinterBuild } from './site';
 
 /**
  * One choice inside a modifier group. `priceCents` is an upcharge ADDED to the
@@ -53,9 +54,15 @@ export type OrderItem = {
   id: string;
   name: string;
   priceCents: number;
+  /**
+   * Seasonal items with no shop price yet. The row can render, but nothing may
+   * add it to a cart or charge it — `priceCents` is 0 only as a placeholder,
+   * never a real price.
+   */
+  unpriced?: boolean;
   description?: string;
   modifiers?: OrderModifierGroup[];
-  /** Seasonal recipe illustration (fall items only); absent on the regular menu. */
+  /** Seasonal recipe illustration; absent on the regular menu. */
   image?: string;
   imageAlt?: string;
   /** Square Catalog object id — filled in at catalog wire-up, null until then. */
@@ -163,43 +170,55 @@ function drinkModifiers(name: string, blurb = ''): OrderModifierGroup[] {
   return groups;
 }
 
-// Fall seasonal items declare their build EXPLICITLY (site.ts), so /order does
-// not have to guess milk/shot from the copy — which would wrongly offer milk on
-// the pre-made grab-and-go bottle and on the Chaider. `undefined` build = food,
-// no options.
-//   latte       — espresso build: temperature, milk, flavor, extra shot.
-//   chaider     — cider + chai: temperature and flavor only (no milk, no shot).
-//   grab-and-go — pre-made bottle from the fridge: no options at all; oat milk
-//                 is already in the base price, so there is no oat upcharge.
-function fallModifiers(build?: FallBuild): OrderModifierGroup[] {
+// Winter seasonal items declare their build EXPLICITLY (site.ts), so /order does
+// not have to guess milk/shot from the copy. `undefined` build = food, no
+// options.
+//   latte  — espresso build: temperature, milk, flavor, extra shot.
+//   matcha — milk and no espresso: temperature, milk, flavor. No extra shot.
+// 6oz hot and 12oz iced are the same price; neither option adds a charge.
+const CAPPUCCINO_TEMP: OrderModifierGroup = {
+  id: 'temp',
+  label: 'Hot or Iced',
+  options: [
+    { value: 'Hot', display: '6oz hot' },
+    { value: 'Iced', display: '12oz iced' },
+  ],
+};
+
+function winterModifiers(build?: WinterBuild): OrderModifierGroup[] {
   switch (build) {
     case 'latte':
       return [TEMP, MILK, FLAVOR, EXTRA_SHOT];
-    case 'chaider':
-      return [TEMP, FLAVOR];
+    case 'cappuccino':
+      return [CAPPUCCINO_TEMP, MILK, FLAVOR, EXTRA_SHOT];
+    case 'matcha':
+      return [TEMP, MILK, FLAVOR];
     default:
       return [];
   }
 }
 
 export const orderMenu: OrderCategory[] = [
-  // Seasonal first — /menu leads with the Fall Menu, so /order does too. Its
-  // two groups (Drinks, Toast) stay separate exactly as they read on /menu; the
-  // drinks take the milk/flavor/shot options their `build` allows, the toasts
+  // Seasonal first — /menu leads with the Winter Menu, so /order does too. Its
+  // two groups (Drinks, Food) stay separate exactly as they read on /menu; the
+  // drinks take the milk/flavor/shot options their `build` allows, the plates
   // take none. Blurbs carry over as the item description, the id is the EXPLICIT
-  // `fall-` id from site.ts (never a name slug — see the FallItem header), and
-  // the recipe illustration rides along for the order row / item sheet.
-  ...fallMenu.groups.map((group) => ({
-    id: `fall-${slug(group.heading)}`,
-    heading: `Fall ${group.heading}`,
-    note: fallMenu.eyebrow,
+  // `winter-` id from site.ts (never a name slug — see the WinterItem header),
+  // and the recipe illustration rides along for the order row / item sheet.
+  // Items with no price stay on the list and are flagged unpriced.
+  ...winterMenu.groups.map((group) => ({
+    id: `winter-${slug(group.heading)}`,
+    heading: `Winter ${group.heading}`,
+    note: winterMenu.eyebrow,
     seasonal: true,
     items: group.items.map((it) => {
-      const modifiers = fallModifiers(it.build);
+      const modifiers = winterModifiers(it.build);
+      const priced = typeof it.price === 'string' && it.price.trim().length > 0;
       return {
         id: it.id,
         name: it.name,
-        priceCents: toCents(it.price),
+        priceCents: priced ? toCents(it.price as string) : 0,
+        ...(!priced ? { unpriced: true as const } : {}),
         description: it.blurb,
         image: it.image,
         imageAlt: it.alt,
@@ -304,14 +323,15 @@ export function lineKey(itemId: string, modifiers: CartModifier[]): string {
 // ---- Reconciling a stored cart against the CURRENT menu -------------------
 //
 // A cart (or a remembered "usual") in localStorage can outlive the menu it was
-// built on — most sharply across the summer→fall swap, where a stored
-// `blueberry-latte` line points at an item we no longer make. These helpers are
-// the browser-side mirror of the server's repriceCafeLine: they look every
-// stored line up in the LIVE `orderMenu`, drop anything whose item id or a
-// modifier no longer resolves (so a retired summer line is discarded, never
-// silently remapped onto a fall item or charged), and re-price everything that
-// survives from canonical data. Regular carts pass through unchanged because
-// their ids and prices are unchanged.
+// built on — across the summer→fall swap and now the fall→winter swap, where a
+// stored `fall-pumpkin-spice` or `blueberry-latte` line points at an item we no
+// longer make. These helpers are the browser-side mirror of the server's
+// repriceCafeLine: they look every stored line up in the LIVE `orderMenu`, drop
+// anything whose item id or a modifier no longer resolves (so a retired line is
+// discarded, never silently remapped onto a winter item or charged), drop
+// unpriced winter rows so a $0 placeholder can never become a cart line, and
+// re-price everything that survives from canonical data. Regular carts pass
+// through unchanged because their ids and prices are unchanged.
 
 const itemsById: Map<string, OrderItem> = new Map(
   orderMenu.flatMap((cat) => cat.items.map((it) => [it.id, it] as const)),
@@ -325,7 +345,8 @@ const itemsById: Map<string, OrderItem> = new Map(
  */
 export function reconcileCartLine(raw: CartLine): CartLine | null {
   const item = itemsById.get(raw.itemId);
-  if (!item) return null;
+  // Missing, retired, or not yet priced: never revive it into a chargeable line.
+  if (!item || item.unpriced) return null;
 
   const modifiers: CartModifier[] = [];
   for (const m of raw.modifiers ?? []) {

@@ -71,11 +71,11 @@ import { useDragDismiss, useSheetChrome, useCloseAboveBreakpoint } from './sheet
 // v2: modifier upcharges landed, so a v1 cart in localStorage holds prices that
 // are now wrong. Bumping the key retires those carts instead of reviving them.
 //
-// The key is deliberately NOT bumped for the summer→fall menu swap: a valid
-// REGULAR cart must survive it. Instead the hydrate effect reconciles every
-// stored line against the current menu (reconcileCart) — retired summer ids are
-// dropped, surviving lines are re-priced from canonical data, and a bumped key
-// would have thrown away good regular carts along with the summer ones.
+// The key is deliberately NOT bumped for a seasonal menu swap: a valid REGULAR
+// cart must survive it. Instead the hydrate effect reconciles every stored line
+// against the current menu (reconcileCart) — retired summer and fall ids are
+// dropped, unpriced winter rows are dropped, surviving lines are re-priced from
+// canonical data, and a bumped key would have thrown away good regular carts.
 const CART_KEY = 'fusion-cart-v2';
 // Per-TAB, not per-browser: written the instant an express wallet is tapped,
 // because Cash App Pay on a phone leaves the site for the Cash App and comes
@@ -156,6 +156,8 @@ function cartReducer(state: CartState, action: CartAction): CartState {
     case 'hydrate':
       return { lines: action.lines };
     case 'add': {
+      // Unpriced seasonal rows are visible on purpose and must never enter a cart.
+      if (action.item.unpriced) return state;
       const key = lineKey(action.item.id, action.modifiers);
       // Only the choices worth showing/charging ride along; the line's price is
       // the base plus their upcharges, so subtotal, tip and Square all agree.
@@ -1147,13 +1149,13 @@ export default function OrderExperience() {
                 className="scroll-mt-[calc(4.5rem+env(safe-area-inset-top))] lg:scroll-mt-0"
               >
                 {/* flex-wrap so the seasonal chip drops to its own line on a
-                    phone instead of squeezing "Fall Drinks" into two lines. */}
+                    phone instead of squeezing "Winter Drinks" into two lines. */}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-ink/15 pb-3">
                   <h2 className="font-display text-2xl text-ink md:text-3xl">
                     {cat.heading}
                   </h2>
                   {/* Seasonal sections wear the same "Limited time" chip the
-                      /menu Fall header does, so the two pages read as one menu;
+                      /menu Winter header does, so the two pages read as one menu;
                       everything else keeps the plain note (e.g. 6–11am). */}
                   {cat.note &&
                     (cat.seasonal ? (
@@ -2092,11 +2094,13 @@ function MenuRowMobile({
 }) {
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<number>();
-  const customizable = (item.modifiers?.length ?? 0) > 0;
+  const unpriced = Boolean(item.unpriced);
+  const customizable = !unpriced && (item.modifiers?.length ?? 0) > 0;
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   function act() {
+    if (unpriced) return;
     if (customizable) {
       onOpen(item);
       return;
@@ -2109,20 +2113,14 @@ function MenuRowMobile({
     timer.current = window.setTimeout(() => setJustAdded(false), 1100);
   }
 
-  return (
-    <button
-      type="button"
-      onClick={act}
-      aria-haspopup={customizable ? 'dialog' : undefined}
-      aria-label={
-        customizable
-          ? `${item.name}, ${formatCents(item.priceCents)} — choose options`
-          : `Add ${item.name}, ${formatCents(item.priceCents)}`
-      }
-      className={`flex w-full items-start gap-3 py-3.5 text-left transition-colors duration-200 active:bg-ink/[0.04] motion-reduce:transition-none lg:hidden ${
-        justAdded ? 'animate-row-flash motion-reduce:animate-none' : ''
-      }`}
-    >
+  const rowClass = `flex w-full items-start gap-3 py-3.5 text-left lg:hidden ${
+    unpriced
+      ? ''
+      : 'transition-colors duration-200 active:bg-ink/[0.04] motion-reduce:transition-none'
+  } ${justAdded ? 'animate-row-flash motion-reduce:animate-none' : ''}`;
+
+  const body = (
+    <>
       {item.image && (
         // Decorative line-art emblem — the name is the accessible label.
         // eslint-disable-next-line @next/next/no-img-element
@@ -2142,9 +2140,11 @@ function MenuRowMobile({
           <span className="min-w-0 flex-1 font-display text-[1.0625rem] leading-snug text-ink">
             {item.name}
           </span>
-          <span className="shrink-0 text-sm tabular-nums text-ink-muted">
-            {formatCents(item.priceCents)}
-          </span>
+          {!unpriced && (
+            <span className="shrink-0 text-sm tabular-nums text-ink-muted">
+              {formatCents(item.priceCents)}
+            </span>
+          )}
         </span>
         {item.description && (
           <span className="mt-1 line-clamp-2 text-[0.8125rem] leading-relaxed text-ink-muted">
@@ -2153,29 +2153,52 @@ function MenuRowMobile({
         )}
       </span>
       {/* One glyph, two honest meanings: a chevron opens the build sheet, a
-          plus puts the item straight into the order. */}
-      <span
-        aria-hidden
-        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
-          justAdded ? 'border-sage bg-sage text-cream' : 'border-ink/15 text-ink-muted'
-        }`}
-      >
-        {justAdded ? (
-          <Check className="h-4 w-4" />
-        ) : customizable ? (
-          <Chevron className="h-4 w-4" />
-        ) : (
-          <span className="text-lg leading-none">+</span>
-        )}
-      </span>
+          plus puts the item straight into the order. Omitted when the shop
+          has not set a price — there is nothing to add. */}
+      {!unpriced && (
+        <span
+          aria-hidden
+          className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+            justAdded ? 'border-sage bg-sage text-cream' : 'border-ink/15 text-ink-muted'
+          }`}
+        >
+          {justAdded ? (
+            <Check className="h-4 w-4" />
+          ) : customizable ? (
+            <Chevron className="h-4 w-4" />
+          ) : (
+            <span className="text-lg leading-none">+</span>
+          )}
+        </span>
+      )}
+    </>
+  );
+
+  if (unpriced) {
+    return <div className={rowClass}>{body}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={act}
+      aria-haspopup={customizable ? 'dialog' : undefined}
+      aria-label={
+        customizable
+          ? `${item.name}, ${formatCents(item.priceCents)} — choose options`
+          : `Add ${item.name}, ${formatCents(item.priceCents)}`
+      }
+      className={rowClass}
+    >
+      {body}
     </button>
   );
 }
 
 /**
- * The desktop row — the original inline-dropdown layout, unchanged. Only its
- * `display` is gated (`hidden … lg:flex`); every other utility is exactly what
- * it was, so the `lg` rendering stays byte-identical.
+ * The desktop row — the original inline-dropdown layout. Only its `display`
+ * is gated (`hidden … lg:flex`). Unpriced seasonal rows keep the emblem,
+ * name and recipe, and omit the price, modifiers and Add control.
  */
 function MenuRowDesktop({
   item,
@@ -2194,6 +2217,7 @@ function MenuRowDesktop({
   );
   const [justAdded, setJustAdded] = useState(false);
   const timer = useRef<number>();
+  const unpriced = Boolean(item.unpriced);
   // What THIS build costs right now — the row price tracks the dropdowns, so an
   // oat-milk upcharge is visible before the item is ever added to the cart.
   const upcharge = (item.modifiers ?? []).reduce((sum, g) => {
@@ -2204,6 +2228,7 @@ function MenuRowDesktop({
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   function add() {
+    if (unpriced) return;
     // "No milk" / "No flavor" / "No extra shot" are dropped here, so the cart
     // line and the barista's note only carry choices that were actually made.
     const modifiers: CartModifier[] = (item.modifiers ?? [])
@@ -2229,7 +2254,7 @@ function MenuRowDesktop({
   return (
     <div className="hidden flex-wrap items-start justify-between gap-x-4 gap-y-3 py-4 lg:flex">
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        {/* The seasonal line-art emblem, matched to the item. Only the fall
+        {/* The seasonal line-art emblem, matched to the item. Only the winter
             items carry one; every regular-menu row stays image-free exactly as
             it was. Decorative here — the name is the accessible label — so the
             alt is empty. */}
@@ -2249,21 +2274,23 @@ function MenuRowDesktop({
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-3">
             <h3 className="font-display text-xl text-ink">{item.name}</h3>
-            <span className="text-sm tabular-nums text-ink-muted">
-              {formatCents(item.priceCents + upcharge)}
-              {upcharge > 0 && (
-                <span className="ml-1.5 text-xs text-brick">
-                  +{formatCents(upcharge)}
-                </span>
-              )}
-            </span>
+            {!unpriced && (
+              <span className="text-sm tabular-nums text-ink-muted">
+                {formatCents(item.priceCents + upcharge)}
+                {upcharge > 0 && (
+                  <span className="ml-1.5 text-xs text-brick">
+                    +{formatCents(upcharge)}
+                  </span>
+                )}
+              </span>
+            )}
           </div>
           {item.description && (
             <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink-muted">
               {item.description}
             </p>
           )}
-          {item.modifiers && item.modifiers.length > 0 && (
+          {!unpriced && item.modifiers && item.modifiers.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
               {item.modifiers.map((group) => (
                 <label
@@ -2292,17 +2319,19 @@ function MenuRowDesktop({
           )}
         </div>
       </div>
-      <button
-        type="button"
-        onClick={add}
-        className={`shrink-0 rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
-          justAdded
-            ? 'border-sage bg-sage text-cream'
-            : 'border-ink/20 text-ink hover:border-brick hover:bg-brick hover:text-cream'
-        }`}
-      >
-        {justAdded ? 'Added ✓' : 'Add'}
-      </button>
+      {!unpriced && (
+        <button
+          type="button"
+          onClick={add}
+          className={`shrink-0 rounded-full border px-5 py-2 text-sm font-medium transition-colors ${
+            justAdded
+              ? 'border-sage bg-sage text-cream'
+              : 'border-ink/20 text-ink hover:border-brick hover:bg-brick hover:text-cream'
+          }`}
+        >
+          {justAdded ? 'Added ✓' : 'Add'}
+        </button>
+      )}
     </div>
   );
 }
