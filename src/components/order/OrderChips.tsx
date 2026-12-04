@@ -17,8 +17,8 @@ import { useEffect, useRef, useState } from 'react';
 
 // Long headings that would blow out the rail. Anything not listed rides as-is.
 const SHORT: Record<string, string> = {
-  'Fall Drinks': 'Fall',
-  'Fall Toast': 'Toast',
+  'Winter Drinks': 'Winter',
+  'Winter Food': 'Food',
   'Breakfast Sandwiches': 'Breakfast',
 };
 

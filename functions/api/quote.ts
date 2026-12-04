@@ -98,7 +98,8 @@ const merchItems = new Map<string, { pickupOnly: boolean; taxExempt: boolean }>(
 /** Same re-pricing as checkout.ts — one set of rules, applied twice. */
 function repriceCafeLine(line: QuoteLine): number | null {
   const item = cafeItems.get(line.itemId);
-  if (!item) return null;
+  // Retired ids and winter rows with no shop price must not quote, including $0.
+  if (!item || item.unpriced) return null;
   const chosen: CartModifier[] = [];
   for (const m of line.modifiers ?? []) {
     const group = item.modifiers?.find((g) => g.id === m.groupId);

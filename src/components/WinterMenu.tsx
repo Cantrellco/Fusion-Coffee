@@ -3,29 +3,29 @@ import Button from '@/components/Button';
 import Newsletter from '@/components/Newsletter';
 import { CornerBotanical, Sprig } from '@/components/Botanical';
 import {
-  fallMenu,
-  FALL_IMAGE_WIDTH,
-  FALL_IMAGE_HEIGHT,
+  winterMenu,
+  WINTER_IMAGE_WIDTH,
+  WINTER_IMAGE_HEIGHT,
 } from '@/lib/site';
 
 /* ============================================================
-   Fall Menu — the seasonal section, shared by the home page
+   Winter Menu — the seasonal section, shared by the home page
    (withCta) and /menu (no CTA). Compact framed specimen cards
    (the .summer-card / .summer-rule treatment): heading + recipe
    are the primary content, with a tiny contained line-art emblem
    reserved in the lower-right corner. Drinks run three columns
-   (two rows) on desktop, the toasts two; a single column on
+   (two rows) on desktop, the food two; a single column on
    phones. Warm and low-profile — ≤12px card curves, paper grain,
-   one restrained brand-corner botanical, no summer citrus and no
-   per-item numbering. All readable text stays ink / ink-muted /
-   brick-deep so AA holds on cream-deep. Server component — only
-   <Reveal> inside is a client piece.
+   one restrained brand-corner botanical, no per-item numbering.
+   All readable text stays ink / ink-muted / brick-deep so AA
+   holds on cream-deep. Server component — only <Reveal> inside
+   is a client piece.
 
-   The emblems are transparent 128×128 SVGs in /images/fall
-   (Codex/Astra-owned art). They are decorative — the name and
-   recipe beside them carry the meaning — so each renders with
-   alt="" aria-hidden. Their strokes are already muted, so they
-   are shown at full opacity rather than faded a second time.
+   The emblems are transparent 128×128 SVGs in /images/winter.
+   They are decorative — the name and recipe beside them carry
+   the meaning — so each renders with alt="" aria-hidden. Their
+   strokes are already muted, so they are shown at full opacity
+   rather than faded a second time.
    ============================================================ */
 
 const WORDS = [
@@ -37,30 +37,30 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Curated index line, derived from the list so it never goes stale.
 const drinkCount =
-  fallMenu.groups.find((g) => /drink/i.test(g.heading))?.items.length ?? 0;
-const toastCount =
-  fallMenu.groups.find((g) => /toast/i.test(g.heading))?.items.length ?? 0;
-const indexLine = `${cap(word(drinkCount))} seasonal drinks · ${word(toastCount)} warm toasts`;
+  winterMenu.groups.find((g) => /drink/i.test(g.heading))?.items.length ?? 0;
+const foodCount =
+  winterMenu.groups.find((g) => /food/i.test(g.heading))?.items.length ?? 0;
+const indexLine = `${cap(word(drinkCount))} seasonal drinks · ${word(foodCount)} seasonal plates`;
 
 // Split the seasonal word out of the title so site.ts / JSON-LD stay plain;
-// falls back to the whole string unstyled if "Fall" is absent.
-const titleParts = fallMenu.title.split(/(Fall)/); // ['The ', 'Fall', ' Menu is here.']
+// falls back to the whole string unstyled if "Winter" is absent.
+const titleParts = winterMenu.title.split(/(Winter)/);
 
-/** Drinks get a third column at lg; the two toasts stay two-up. */
+/** Drinks get a third column at lg; the two plates stay two-up. */
 function columnsFor(heading: string): string {
-  return /toast/i.test(heading)
-    ? 'sm:grid-cols-2'
-    : 'sm:grid-cols-2 lg:grid-cols-3';
+  return /drink/i.test(heading)
+    ? 'sm:grid-cols-2 lg:grid-cols-3'
+    : 'sm:grid-cols-2';
 }
 
-export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
+export default function WinterMenu({ withCta = false }: { withCta?: boolean }) {
   return (
     <section
       className={`grain-soft relative overflow-hidden bg-cream-deep ${
         withCta ? 'py-16 md:py-32' : 'pb-16 pt-12 md:pb-28 md:pt-14'
       }`}
     >
-      {/* Quiet brand greenery in one corner — no citrus. */}
+      {/* Quiet brand greenery in one corner. */}
       <CornerBotanical position="bl" motif="eucalyptus" tone="text-sage/[0.13]" size="h-52 w-52" />
 
       <div className="relative z-10 mx-auto max-w-edge px-5 sm:px-8">
@@ -71,13 +71,13 @@ export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
               {/* The "Limited time" chip — a real badge, not a floating eyebrow. */}
               <span className="inline-flex items-center gap-2.5 rounded-full border border-oak/45 bg-cream/70 px-4 py-1.5 backdrop-blur-[1px]">
                 <Sprig className="h-4 w-4 shrink-0 text-sage" />
-                <span className="eyebrow text-brick-deep">{fallMenu.eyebrow}</span>
+                <span className="eyebrow text-brick-deep">{winterMenu.eyebrow}</span>
               </span>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-6 max-w-2xl text-balance font-display text-fluid-xl leading-[1.04] text-ink">
                 {titleParts.map((part, i) =>
-                  part === 'Fall' ? (
+                  part === 'Winter' ? (
                     <span key={i} className="italic text-brick-deep">
                       {part}
                     </span>
@@ -91,7 +91,7 @@ export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
           <Reveal delay={0.1}>
             <div className="max-w-sm md:text-right">
               <p className="text-pretty leading-relaxed text-ink-muted">
-                {fallMenu.intro}
+                {winterMenu.intro}
               </p>
               <p className="mt-3 font-display text-lg italic text-ink/60">
                 {indexLine}
@@ -102,7 +102,7 @@ export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
 
         {/* ---------------- Groups ---------------- */}
         <div className="mt-16 space-y-14">
-          {fallMenu.groups.map((group) => (
+          {winterMenu.groups.map((group) => (
             <div key={group.heading}>
               <Reveal>
                 <div className="flex items-center gap-4">
@@ -131,8 +131,8 @@ export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
                         src={item.image}
                         alt=""
                         aria-hidden="true"
-                        width={FALL_IMAGE_WIDTH}
-                        height={FALL_IMAGE_HEIGHT}
+                        width={WINTER_IMAGE_WIDTH}
+                        height={WINTER_IMAGE_HEIGHT}
                         loading="lazy"
                         decoding="async"
                         className="pointer-events-none absolute bottom-4 right-4 z-0 h-[76px] w-[76px] object-contain md:h-24 md:w-24"
@@ -142,7 +142,10 @@ export default function FallMenu({ withCta = false }: { withCta?: boolean }) {
                         {item.name}
                       </h3>
                       {/* pr keeps the copy clear of the corner emblem. */}
-                      <p className="relative z-10 mt-2 text-pretty pr-16 leading-relaxed text-ink-muted md:pr-20">
+                      {/* Right padding clears the 76px / 96px emblem (plus its inset).
+                          Winter recipes run longer than the fall toasts, so the
+                          reserve is wider than the old pr-16 / pr-20. */}
+                      <p className="relative z-10 mt-2 text-pretty pr-24 leading-relaxed text-ink-muted md:pr-32">
                         {item.blurb}
                       </p>
                     </article>
