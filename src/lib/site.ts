@@ -190,13 +190,14 @@ export const partyBooking: {
 // only — the name and recipe beside it carry the meaning, so every
 // emblem renders with alt="" aria-hidden.
 //
-// PRICES: the shop did not provide winter prices, and none are
-// invented. /menu and the home page show names + descriptions only,
-// the same way the seasonal board has always read. `price` is
-// optional and omitted on every winter item. /order still lists the
-// items (so the emblems and recipes stay in one menu) but marks
-// them unpriced, and checkout refuses them until a real price is
-// filled in here.
+// PRICES: matched to the fall board (main, before this season) and
+// the regular menu. /menu and the home page still show names and
+// descriptions only — the seasonal cards never printed a price.
+// `price` is what /order charges, same as the fall items. Brown
+// Butter Sage is $6.00 for the 6oz hot cappuccino; 12oz iced is the
+// existing $0.50 step up to the latte tier, applied on that item's
+// temperature choice. There is no cold-foam add-on price on the
+// site, so sugar cookie cold foam is not given one.
 //
 // `id` is EXPLICIT and prefixed `winter-` on purpose: it is the cart
 // / order key, and a `winter-` prefix cannot collide with a retired
@@ -208,12 +209,12 @@ export const partyBooking: {
 // extra shot). Simmer Pot Matcha has milk and no espresso, so it
 // does not offer an extra shot. Food carries no options.
 // ============================================================
-export type WinterBuild = 'latte' | 'matcha';
+export type WinterBuild = 'latte' | 'cappuccino' | 'matcha';
 export type WinterItem = {
   id: string;
   name: string;
   blurb: string;
-  /** Omitted until the shop sets a real price. Never invent one. */
+  /** Listed like the rest of the menu: "$6.50". Charged on /order. */
   price?: string;
   image: string;
   /**
@@ -248,6 +249,7 @@ export const winterMenu: {
         {
           id: 'winter-cinnamon-roll-latte',
           name: 'Cinnamon Roll Latte',
+          price: '$6.50',
           blurb:
             'Housemade cinnamon roll syrup + housemade cream cheese frosting drizzle + cinnamon + espresso + milk',
           image: '/images/winter/cinnamon-roll-latte.svg',
@@ -257,6 +259,7 @@ export const winterMenu: {
         {
           id: 'winter-gingerbread-latte',
           name: 'Gingerbread Latte',
+          price: '$6.50',
           blurb: 'Housemade gingerbread syrup + espresso + milk',
           image: '/images/winter/gingerbread-latte.svg',
           alt: 'Line-art emblem of a hot cup beside a gingerbread figure.',
@@ -265,6 +268,7 @@ export const winterMenu: {
         {
           id: 'winter-peppermint-cuban-mocha',
           name: 'Peppermint Cuban / Peppermint Mocha',
+          price: '$6.00',
           blurb:
             'Your choice of Cuban or mocha infused with peppermint + espresso + milk',
           image: '/images/winter/peppermint-mocha.svg',
@@ -274,6 +278,7 @@ export const winterMenu: {
         {
           id: 'winter-sugar-cookie',
           name: 'Sugar Cookie',
+          price: '$6.50',
           blurb:
             'Housemade sugar cookie syrup + espresso + milk. Also available: sugar cookie cold foam',
           image: '/images/winter/sugar-cookie.svg',
@@ -283,14 +288,16 @@ export const winterMenu: {
         {
           id: 'winter-brown-butter-sage-cappuccino',
           name: 'Brown Butter Sage Cappuccino (6oz hot or 12oz iced)',
+          price: '$6.00',
           blurb: 'Housemade brown butter sage syrup + espresso + milk',
           image: '/images/winter/brown-butter-sage.svg',
           alt: 'Line-art emblem of a short hot cup, a tall iced glass, and a sage leaf.',
-          build: 'latte',
+          build: 'cappuccino',
         },
         {
           id: 'winter-simmer-pot-matcha',
           name: 'Simmer Pot Matcha',
+          price: '$5.50',
           blurb: 'Housemade spiced cranberry orange syrup + milk + matcha',
           image: '/images/winter/simmer-pot-matcha.svg',
           alt: 'Line-art emblem of a matcha cup with cranberries and an orange slice.',
@@ -304,6 +311,7 @@ export const winterMenu: {
         {
           id: 'winter-banoffee-pie-yogurt-bowl',
           name: 'Banoffee Pie Yogurt Bowl',
+          price: '$10.00',
           blurb:
             'Honey vanilla Greek yogurt + granola + caramelized bananas + dulce de leche + crumbled shortbread + shaved chocolate',
           image: '/images/winter/banoffee-yogurt-bowl.svg',
@@ -312,6 +320,7 @@ export const winterMenu: {
         {
           id: 'winter-rosemary-ham-sandwich',
           name: 'Rosemary Ham Sandwich',
+          price: '$11.00',
           blurb:
             'Brioche bun + ham + Gouda cheese + housemade rosemary honey Dijon aioli + arugula',
           image: '/images/winter/rosemary-ham-sandwich.svg',

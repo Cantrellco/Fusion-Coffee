@@ -128,23 +128,31 @@ test('names and recipes are the written winter board, with the obvious typos fix
   assert.equal(copy.includes('caramelized bananas'), true);
 });
 
-test('winter prices are omitted — nothing is invented, and $0 cannot be charged', () => {
-  for (const g of winterMenu.groups) {
-    for (const it of g.items) assert.equal(it.price, undefined);
-  }
-  for (const id of WINTER_IDS) {
-    const it = item(id);
-    assert.equal(it.unpriced, true);
-    assert.equal(it.priceCents, 0);
-    assert.equal(
-      reconcileCartLine(rawLine({ itemId: id, name: it.name, priceCents: 0 })),
-      null,
-    );
-    assert.equal(
-      reconcileCartLine(rawLine({ itemId: id, name: it.name, priceCents: 650 })),
-      null,
-    );
-  }
+test('winter prices match the closest fall or regular items', () => {
+  assert.equal(item('winter-cinnamon-roll-latte').priceCents, 650);
+  assert.equal(item('winter-gingerbread-latte').priceCents, 650);
+  assert.equal(item('winter-peppermint-cuban-mocha').priceCents, 600);
+  assert.equal(item('winter-sugar-cookie').priceCents, 650);
+  assert.equal(item('winter-simmer-pot-matcha').priceCents, 550);
+  assert.equal(item('winter-banoffee-pie-yogurt-bowl').priceCents, 1000);
+  assert.equal(item('winter-rosemary-ham-sandwich').priceCents, 1100);
+  const sage = item('winter-brown-butter-sage-cappuccino');
+  assert.equal(sage.priceCents, 600);
+  assert.equal(sage.unpriced, undefined);
+  const iced = sage.modifiers
+    .find((g) => g.id === 'temp')
+    .options.find((o) => o.value === 'Iced');
+  assert.equal(iced.priceCents, 50);
+  assert.equal(
+    unitPriceCents(sage.priceCents, [
+      { groupId: 'temp', label: 'Hot or Iced', value: 'Iced', priceCents: 50 },
+    ]),
+    650,
+  );
+  const kept = reconcileCartLine(
+    rawLine({ itemId: 'winter-cinnamon-roll-latte', name: 'Cinnamon Roll Latte', priceCents: 650 }),
+  );
+  assert.equal(kept.priceCents, 650);
 });
 
 test('every winter item carries a 128px svg emblem + provenance alt', () => {
@@ -168,7 +176,6 @@ test('espresso drinks take temp/milk/flavor/extra-shot with the usual upcharges'
     'winter-gingerbread-latte',
     'winter-peppermint-cuban-mocha',
     'winter-sugar-cookie',
-    'winter-brown-butter-sage-cappuccino',
   ]) {
     assert.deepEqual(groupIds(item(id)), ['temp', 'milk', 'flavor', 'shot'], id);
   }
@@ -253,18 +260,20 @@ test('a modifier that no longer resolves drops the whole line', () => {
   assert.equal(reconcileCartLine(bogus), null);
 });
 
-test('a mixed cart keeps the regular line and drops the retired ones', () => {
+test('a mixed cart keeps the regular line and the priced winter line, and drops retired ones', () => {
   const mixed = [
     rawLine({ itemId: 'blueberry-latte', name: 'Blueberry Latte', priceCents: 650 }),
     rawLine({ itemId: 'fall-pumpkin-spice', name: 'Pumpkin Spice', priceCents: 650 }),
-    rawLine({ itemId: 'winter-cinnamon-roll-latte', name: 'Cinnamon Roll Latte', priceCents: 0 }),
+    rawLine({ itemId: 'winter-cinnamon-roll-latte', name: 'Cinnamon Roll Latte', priceCents: 1 }),
     rawLine({ itemId: 'latte', priceCents: 550, qty: 2 }),
   ];
   const out = reconcileCart(mixed);
-  assert.equal(out.length, 1);
-  assert.equal(out[0].itemId, 'latte');
-  assert.equal(out[0].qty, 2);
-  assert.equal(out[0].priceCents, 550);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].itemId, 'winter-cinnamon-roll-latte');
+  assert.equal(out[0].priceCents, 650);
+  assert.equal(out[1].itemId, 'latte');
+  assert.equal(out[1].qty, 2);
+  assert.equal(out[1].priceCents, 550);
 });
 
 test('reconcileCart merges lines that collapse to the same key', () => {
