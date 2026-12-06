@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 62C10 62 8 68 10 74L18 108C20 118 48 118 50 108L58 74C60 68 58 62 50 62H18Z" fill="#D6B187" fill-opacity=".28" stroke="#AD6948" stroke-width="2.3"/>
+  <path d="M10 68C10 58 60 58 60 68C60 78 10 78 10 68Z" fill="#F3EDE2" stroke="#AD6948" stroke-width="2.2"/>
+  <path d="M58 80C70 76 74 98 58 104" stroke="#AD6948" stroke-width="2.2"/>
+  <path d="M22 88C30 96 46 96 54 88" stroke="#B59061" stroke-width="1.6"/>
+  <defs>
+    <clipPath id="cane">
+      <path d="M92 40C92 18 124 14 126 36C128 50 116 54 110 44L104 108C103 118 86 118 84 108L90 46C92 34 102 32 106 42C112 28 102 22 96 30C92 36 92 40 92 40Z"/>
+    </clipPath>
+  </defs>
+  <path d="M92 40C92 18 124 14 126 36C128 50 116 54 110 44L104 108C103 118 86 118 84 108L90 46C92 34 102 32 106 42C112 28 102 22 96 30C92 36 92 40 92 40Z" fill="#F3EDE2"/>
+  <g clip-path="url(#cane)">
+    <path d="M70 22H140V36H70Z" fill="#AD6948"/>
+    <path d="M70 52H140V66H70Z" fill="#AD6948"/>
+    <path d="M70 74H140V88H70Z" fill="#AD6948"/>
+    <path d="M70 96H140V110H70Z" fill="#AD6948"/>
+  </g>
+  <path d="M92 40C92 18 124 14 126 36C128 50 116 54 110 44L104 108C103 118 86 118 84 108L90 46C92 34 102 32 106 42C112 28 102 22 96 30C92 36 92 40 92 40Z" stroke="#AD6948" stroke-width="2.3"/>
+</svg>

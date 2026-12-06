@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Cinnamon Roll Latte",
+    "file": "public/images/winter/cinnamon-roll-latte.svg",
+    "subject": "Hot cup, cinnamon-roll spiral and frosting drizzle",
+    "width": 128,
+    "height": 128,
+    "bytes": 2160,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Gingerbread Latte",
+    "file": "public/images/winter/gingerbread-latte.svg",
+    "subject": "Hot cup and a gingerbread figure",
+    "width": 128,
+    "height": 128,
+    "bytes": 1683,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Peppermint Cuban / Peppermint Mocha",
+    "file": "public/images/winter/peppermint-mocha.svg",
+    "subject": "Hot cup and a clay-and-cream striped candy cane",
+    "width": 128,
+    "height": 128,
+    "bytes": 1397,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Sugar Cookie",
+    "file": "public/images/winter/sugar-cookie.svg",
+    "subject": "Iced glass with cold foam and a sugar cookie",
+    "width": 128,
+    "height": 128,
+    "bytes": 2557,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Brown Butter Sage Cappuccino (6oz hot or 12oz iced)",
+    "file": "public/images/winter/brown-butter-sage.svg",
+    "subject": "Short hot cup, tall iced glass and a sage leaf",
+    "width": 128,
+    "height": 128,
+    "bytes": 1661,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Simmer Pot Matcha",
+    "file": "public/images/winter/simmer-pot-matcha.svg",
+    "subject": "Matcha cup, cranberries and an orange slice",
+    "width": 128,
+    "height": 128,
+    "bytes": 1888,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Banoffee Pie Yogurt Bowl",
+    "file": "public/images/winter/banoffee-yogurt-bowl.svg",
+    "subject": "Bowl with banana slices, dulce drizzle, granola and chocolate over the rim",
+    "width": 128,
+    "height": 128,
+    "bytes": 2921,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  },
+  {
+    "name": "Rosemary Ham Sandwich",
+    "file": "public/images/winter/rosemary-ham-sandwich.svg",
+    "subject": "Brioche bun, ham, arugula and a rosemary sprig",
+    "width": 128,
+    "height": 128,
+    "bytes": 1855,
+    "format": "native SVG",
+    "authorship": "Hand-built SVG",
+    "visual_inspection": "128px and 64px artboard passed"
+  }
+]

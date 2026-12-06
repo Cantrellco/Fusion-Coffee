@@ -27,6 +27,7 @@ import { useDragDismiss, useSheetChrome, useCloseAboveBreakpoint } from './sheet
 
 /** The live unit price for the build currently on screen. */
 function buildPrice(item: OrderItem, selection: Record<string, string>): number {
+  if (item.unpriced) return 0;
   return (item.modifiers ?? []).reduce((sum, g) => {
     const value = selection[g.id] ?? g.options[0].value;
     return sum + (g.options.find((o) => o.value === value)?.priceCents ?? 0);
@@ -114,7 +115,7 @@ export default function ItemSheet({
   const unit = item ? buildPrice(item, selection) : 0;
 
   function submit() {
-    if (!item) return;
+    if (!item || item.unpriced) return;
     // "No milk" / "No flavor" / "No extra shot" are dropped here, so the cart
     // line and the barista's ticket carry only real choices.
     const modifiers: CartModifier[] = (item.modifiers ?? [])

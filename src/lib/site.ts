@@ -182,45 +182,39 @@ export const partyBooking: {
 };
 
 // ============================================================
-// Fall Menu — seasonal, limited-time. Featured on the home
+// Winter Menu — seasonal, limited-time. Featured on the home
 // page directly under the hero and at the top of /menu, as a set
-// of compact framed specimen cards (see FallMenu.tsx). Each card
-// carries a tiny line-art ingredient emblem drawn in the shop's
-// pen. Images live in /images/fall (Codex/Astra-owned art): one
-// transparent 128×128 SVG per item, decorative only — the name
-// and recipe beside it carry the meaning, so every emblem renders
-// with alt="" aria-hidden.
+// of compact framed specimen cards (see WinterMenu.tsx). Each card
+// carries a tiny line-art ingredient emblem. Images live in
+// /images/winter: one transparent 128×128 SVG per item, decorative
+// only — the name and recipe beside it carry the meaning, so every
+// emblem renders with alt="" aria-hidden.
 //
-// PRICES: the shop's seasonal board carries no printed prices, so
-// /menu and the home page deliberately show names + descriptions
-// only — unchanged. The `price` below exists purely so /order can
-// put these in a cart, and it is the ONE place to correct them.
+// PRICES: matched to the fall board (main, before this season) and
+// the regular menu. /menu and the home page still show names and
+// descriptions only — the seasonal cards never printed a price.
+// `price` is what /order charges, same as the fall items. Brown
+// Butter Sage is $6.50 for both the 6oz hot and the 12oz iced
+// cappuccino; the temperature choice carries no upcharge. There is no cold-foam add-on price on the
+// site, so sugar cookie cold foam is not given one.
 //
-// Prices are INFERRED from the summer set the shop confirmed
-// 2026-08-03: seasonal espresso builds ran $6.50 ($1.00 over the
-// $5.50 latte), so Pumpkin Spice / Peanut Butter / S'more / Honey
-// Butter / Brown Bear Cold Brew are $6.50; the Apple Chaider is
-// $6.00 (chai is $5.00 on the board, +$1 seasonal); the two toasts
-// price off the $9.00 Avocado Toast — Mediterranean Toast is a
-// loaded savory toast at $10.00, the Caramel Apple Toast a simpler
-// sweet one at $9.00. Square catalog sync will eventually own these.
+// `id` is EXPLICIT and prefixed `winter-` on purpose: it is the cart
+// / order key, and a `winter-` prefix cannot collide with a retired
+// `fall-` id or an old unprefixed summer slug. A stale fall or
+// summer line fails lookup and is dropped instead of being charged.
 //
-// `id` is EXPLICIT and prefixed `fall-` on purpose: it is the cart /
-// order key, and a `fall-` prefix guarantees no collision with the
-// old (name-slugged, unprefixed) summer ids — so a stale summer cart
-// in localStorage can never masquerade as a fall item. It falls
-// through the server's price_changed path and is dropped instead.
-//
-// `build` tells /order which modifiers an item takes; food carries
-// none. Grab-and-go items are pre-made from the fridge and take no
-// options at all (oat milk is already in the base price).
+// `build` tells /order which modifiers an item takes once it has a
+// price. Espresso drinks are lattes (temperature, milk, flavor,
+// extra shot). Simmer Pot Matcha has milk and no espresso, so it
+// does not offer an extra shot. Food carries no options.
 // ============================================================
-export type FallBuild = 'latte' | 'chaider' | 'grab-and-go';
-export type FallItem = {
+export type WinterBuild = 'latte' | 'cappuccino' | 'matcha';
+export type WinterItem = {
   id: string;
   name: string;
   blurb: string;
-  price: string;
+  /** Listed like the rest of the menu: "$6.50". Charged on /order. */
+  price?: string;
   image: string;
   /**
    * A short description of the line-art emblem. The emblems are decorative and
@@ -229,110 +223,107 @@ export type FallItem = {
    * drawing, NOT a description of any photograph.
    */
   alt: string;
-  build?: FallBuild;
-  /** Shown as a small "from the grab-and-go fridge" note on the card. */
-  grabAndGo?: boolean;
+  build?: WinterBuild;
 };
-export type FallGroup = { heading: string; items: FallItem[] };
+export type WinterGroup = { heading: string; items: WinterItem[] };
 
-/** Intrinsic size of every /images/fall emblem (square transparent SVG). */
-export const FALL_IMAGE_WIDTH = 128;
-export const FALL_IMAGE_HEIGHT = 128;
+/** Intrinsic size of every /images/winter emblem (square transparent SVG). */
+export const WINTER_IMAGE_WIDTH = 128;
+export const WINTER_IMAGE_HEIGHT = 128;
 
-export const fallMenu: {
+export const winterMenu: {
   eyebrow: string;
   title: string;
   intro: string;
-  groups: FallGroup[];
+  groups: WinterGroup[];
 } = {
   eyebrow: 'Limited time',
-  title: 'The Fall Menu is here.',
+  title: 'The Winter Menu is here.',
   intro:
-    'Housemade seasonal syrups, spiced ciders and warm sourdough toasts — poured and plated while the mornings are cool.',
+    'Housemade seasonal syrups, warm cups and a few plates from the kitchen — poured and plated while the mornings stay cold.',
   groups: [
     {
       heading: 'Drinks',
       items: [
         {
-          id: 'fall-pumpkin-spice',
-          name: 'Pumpkin Spice',
-          price: '$6.50',
-          blurb: 'Housemade pumpkin sauce + espresso + milk.',
-          image: '/images/fall/pumpkin-spice.svg',
-          alt: 'Line-art emblem of a little pumpkin and an espresso cup.',
-          build: 'latte',
-        },
-        {
-          id: 'fall-peanut-butter',
-          name: 'Peanut Butter',
-          price: '$6.50',
-          blurb: 'Housemade peanut butter syrup + espresso + milk.',
-          image: '/images/fall/peanut-butter.svg',
-          alt: 'Line-art emblem of roasted peanuts and a coffee cup.',
-          build: 'latte',
-        },
-        {
-          id: 'fall-smore',
-          name: 'S’more',
+          id: 'winter-cinnamon-roll-latte',
+          name: 'Cinnamon Roll Latte',
           price: '$6.50',
           blurb:
-            'Housemade toasted marshmallow syrup + graham cracker infused milk + espresso, dusted with cocoa powder.',
-          image: '/images/fall/smore.svg',
-          alt: 'Line-art emblem of a toasted marshmallow and a graham cracker.',
+            'Housemade cinnamon roll syrup + housemade cream cheese frosting drizzle + cinnamon + espresso + milk',
+          image: '/images/winter/cinnamon-roll-latte.svg',
+          alt: 'Line-art emblem of a hot cup beside a cinnamon roll with frosting drizzle.',
           build: 'latte',
         },
         {
-          id: 'fall-brown-bear-cold-brew',
-          name: 'Brown Bear Cold Brew',
+          id: 'winter-gingerbread-latte',
+          name: 'Gingerbread Latte',
           price: '$6.50',
-          blurb:
-            'Salted brown butter syrup + maple + cinnamon + cold brew + oat milk. Grab-and-go from the fridge.',
-          image: '/images/fall/brown-bear-cold-brew.svg',
-          alt: 'Line-art emblem of a capped cold-brew bottle with cinnamon and oats.',
-          build: 'grab-and-go',
-          grabAndGo: true,
+          blurb: 'Housemade gingerbread syrup + espresso + milk',
+          image: '/images/winter/gingerbread-latte.svg',
+          alt: 'Line-art emblem of a hot cup beside a gingerbread figure.',
+          build: 'latte',
         },
         {
-          id: 'fall-apple-chaider',
-          name: 'Apple Chaider',
+          id: 'winter-peppermint-cuban-mocha',
+          name: 'Peppermint Cuban / Peppermint Mocha',
           price: '$6.00',
-          blurb: 'Local apple cider + spiced chai.',
-          image: '/images/fall/apple-chaider.svg',
-          alt: 'Line-art emblem of an apple and a warm spiced mug.',
-          build: 'chaider',
+          blurb:
+            'Your choice of Cuban or mocha infused with peppermint + espresso + milk',
+          image: '/images/winter/peppermint-mocha.svg',
+          alt: 'Line-art emblem of a hot cup beside a striped peppermint cane.',
+          build: 'latte',
         },
         {
-          id: 'fall-honey-butter',
-          name: 'Honey Butter',
+          id: 'winter-sugar-cookie',
+          name: 'Sugar Cookie',
           price: '$6.50',
           blurb:
-            'Housemade honey butter syrup + espresso + milk, finished with a black lava sea salt garnish.',
-          image: '/images/fall/honey-butter.svg',
-          alt: 'Line-art emblem of a honey dipper and a coffee cup.',
+            'Housemade sugar cookie syrup + espresso + milk. Also available: sugar cookie cold foam',
+          image: '/images/winter/sugar-cookie.svg',
+          alt: 'Line-art emblem of a glass topped with cold foam beside a sugar cookie.',
           build: 'latte',
+        },
+        {
+          id: 'winter-brown-butter-sage-cappuccino',
+          name: 'Brown Butter Sage Cappuccino (6oz hot or 12oz iced)',
+          price: '$6.50',
+          blurb: 'Housemade brown butter sage syrup + espresso + milk',
+          image: '/images/winter/brown-butter-sage.svg',
+          alt: 'Line-art emblem of a short hot cup, a tall iced glass, and a sage leaf.',
+          build: 'cappuccino',
+        },
+        {
+          id: 'winter-simmer-pot-matcha',
+          name: 'Simmer Pot Matcha',
+          price: '$6.50',
+          blurb: 'Housemade spiced cranberry orange syrup + milk + matcha',
+          image: '/images/winter/simmer-pot-matcha.svg',
+          alt: 'Line-art emblem of a matcha cup with cranberries and an orange slice.',
+          build: 'matcha',
         },
       ],
     },
     {
-      heading: 'Toast',
+      heading: 'Food',
       items: [
         {
-          id: 'fall-mediterranean-toast',
-          name: 'Mediterranean Toast',
-          price: '$10.00',
+          id: 'winter-banoffee-pie-yogurt-bowl',
+          name: 'Banoffee Pie Yogurt Bowl',
+          price: '$8.00',
           blurb:
-            'Sourdough + mashed avocado + arugula + cherry tomato + feta + balsamic glaze.',
-          image: '/images/fall/mediterranean-toast.svg',
-          alt: 'Line-art emblem of a slice of topped sourdough toast.',
+            'Honey vanilla Greek yogurt + granola + caramelized bananas + dulce de leche + crumbled shortbread + shaved chocolate',
+          image: '/images/winter/banoffee-yogurt-bowl.svg',
+          alt: 'Line-art emblem of a yogurt bowl with banana, granola and chocolate.',
         },
         {
-          id: 'fall-caramel-apple-toast',
-          name: 'Caramel Apple Toast',
-          price: '$9.00',
+          id: 'winter-rosemary-ham-sandwich',
+          name: 'Rosemary Ham Sandwich',
+          price: '$11.00',
           blurb:
-            'Sourdough + cookie butter + Granny Smith apples + caramel drizzle + Biscoff crumble.',
-          image: '/images/fall/caramel-apple-toast.svg',
-          alt: 'Line-art emblem of sourdough toast with apple slices and a caramel drizzle.',
+            'Brioche bun + ham + Gouda cheese + housemade rosemary honey Dijon aioli + arugula',
+          image: '/images/winter/rosemary-ham-sandwich.svg',
+          alt: 'Line-art emblem of a brioche ham sandwich with arugula.',
         },
       ],
     },
@@ -858,13 +849,12 @@ function menuJsonLd() {
       { '@type': 'MenuSection', name: 'Sandwiches', hasMenuItem: priced(regularMenu.sandwiches) },
       {
         '@type': 'MenuSection',
-        name: fallMenu.title,
-        description: fallMenu.intro,
-        // Deliberately NO `offers` here even though fallMenu carries a `price`
-        // for /order: structured data must match what the page shows, and /menu
-        // displays the seasonal items without prices. Add offers here only
+        name: winterMenu.title,
+        description: winterMenu.intro,
+        // No `offers`: the winter board has no prices, and none are invented.
+        // Structured data must match what /menu shows. Add offers here only
         // if/when the printed seasonal board starts listing prices too.
-        hasMenuItem: fallMenu.groups.flatMap((g) =>
+        hasMenuItem: winterMenu.groups.flatMap((g) =>
           g.items.map((it) => ({ '@type': 'MenuItem', name: it.name, description: it.blurb })),
         ),
       },
