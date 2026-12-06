@@ -251,7 +251,7 @@ export const winterMenu: {
           price: '$6.50',
           blurb:
             'Housemade cinnamon roll syrup + housemade cream cheese frosting drizzle + cinnamon + espresso + milk',
-          image: '/images/winter/cinnamon-roll-latte.svg',
+          image: '/images/winter/cinnamon-roll-latte-v2.svg',
           alt: 'Line-art emblem of a hot cup beside a cinnamon roll with frosting drizzle.',
           build: 'latte',
         },
@@ -260,7 +260,7 @@ export const winterMenu: {
           name: 'Gingerbread Latte',
           price: '$6.50',
           blurb: 'Housemade gingerbread syrup + espresso + milk',
-          image: '/images/winter/gingerbread-latte.svg',
+          image: '/images/winter/gingerbread-latte-v2.svg',
           alt: 'Line-art emblem of a hot cup beside a gingerbread figure.',
           build: 'latte',
         },
@@ -270,7 +270,7 @@ export const winterMenu: {
           price: '$6.00',
           blurb:
             'Your choice of Cuban or mocha infused with peppermint + espresso + milk',
-          image: '/images/winter/peppermint-mocha.svg',
+          image: '/images/winter/peppermint-mocha-v2.svg',
           alt: 'Line-art emblem of a hot cup beside a striped peppermint cane.',
           build: 'latte',
         },
@@ -280,7 +280,7 @@ export const winterMenu: {
           price: '$6.50',
           blurb:
             'Housemade sugar cookie syrup + espresso + milk. Also available: sugar cookie cold foam',
-          image: '/images/winter/sugar-cookie.svg',
+          image: '/images/winter/sugar-cookie-v2.svg',
           alt: 'Line-art emblem of a glass topped with cold foam beside a sugar cookie.',
           build: 'latte',
         },
@@ -289,7 +289,7 @@ export const winterMenu: {
           name: 'Brown Butter Sage Cappuccino (6oz hot or 12oz iced)',
           price: '$6.50',
           blurb: 'Housemade brown butter sage syrup + espresso + milk',
-          image: '/images/winter/brown-butter-sage.svg',
+          image: '/images/winter/brown-butter-sage-v2.svg',
           alt: 'Line-art emblem of a short hot cup, a tall iced glass, and a sage leaf.',
           build: 'cappuccino',
         },
@@ -298,7 +298,7 @@ export const winterMenu: {
           name: 'Simmer Pot Matcha',
           price: '$6.50',
           blurb: 'Housemade spiced cranberry orange syrup + milk + matcha',
-          image: '/images/winter/simmer-pot-matcha.svg',
+          image: '/images/winter/simmer-pot-matcha-v2.svg',
           alt: 'Line-art emblem of a matcha cup with cranberries and an orange slice.',
           build: 'matcha',
         },
@@ -313,7 +313,7 @@ export const winterMenu: {
           price: '$8.00',
           blurb:
             'Honey vanilla Greek yogurt + granola + caramelized bananas + dulce de leche + crumbled shortbread + shaved chocolate',
-          image: '/images/winter/banoffee-yogurt-bowl.svg',
+          image: '/images/winter/banoffee-yogurt-bowl-v2.svg',
           alt: 'Line-art emblem of a yogurt bowl with banana, granola and chocolate.',
         },
         {
@@ -322,7 +322,7 @@ export const winterMenu: {
           price: '$11.00',
           blurb:
             'Brioche bun + ham + Gouda cheese + housemade rosemary honey Dijon aioli + arugula',
-          image: '/images/winter/rosemary-ham-sandwich.svg',
+          image: '/images/winter/rosemary-ham-sandwich-v2.svg',
           alt: 'Line-art emblem of a brioche ham sandwich with arugula.',
         },
       ],
@@ -745,7 +745,7 @@ export const merch: {
 // Photography library, named for intent.
 export const photos = {
   // Greenery-enriched brick interior — the homepage hero.
-  hero: '/images/hero-brick-greenery.jpg',
+  hero: '/images/hero-brick-greenery-v2.jpg',
   heroAlt: '/images/hero-brick-greenery-alt.jpg',
   interior: '/images/interior-brick-tables.jpg',
   // The 207 East Main Street frontage — the lead image on /about. Regraded

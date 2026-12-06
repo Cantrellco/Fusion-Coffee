@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Latte bowl, foot and handle. -->
+  <g transform="translate(1 0) scale(.92 1)">
+    <g stroke="#AD6948" stroke-width="2.3">
+      <path d="M22 48C13 44 7 49 9 58C11 65 18 71 28 71M22.5 54C18 51 14 52 15 57C16 61 21 65 26 65"/>
+      <path d="M21 42C22 60 27 78 39 85C47 90 59 89 66 83C76 74 79 55 79 41C79 47 66 52 50 53C34 54 22 49 21 42Z" fill="#D6B187" fill-opacity=".16"/>
+      <path d="M21 42C21 36 33 31 50 30C65 29 79 33 79 41C79 47 66 52 50 53C34 54 22 49 21 42Z" fill="#D6B187" fill-opacity=".25"/>
+      <path d="M37 84C38 90 45 92 52 92C58 92 64 90 66 83" stroke-width="1.8"/>
+    </g>
+    <path d="M34 41C35 36 44 35 49 38C53 32 64 34 65 38C66 43 56 46 51 49C45 46 33 46 34 41Z" fill="#F3EDE2"/>
+    <path d="M40 40Q45 38 50 42Q54 37 59 37" stroke="#9B744B" stroke-width="1.5"/>
+  </g>
+  <!-- The cookie rests against the lower wall, clear of the rim. -->
+  <g transform="rotate(-8 95 77)">
+    <defs>
+      <path id="biscuit" d="M89 61C82 58 81 51 84 45C87 38 96 35 103 39C112 44 111 56 103 61L110 59C117 56 121 64 115 69L105 75L105 82L112 96C116 104 108 110 102 104L94 94L87 105C82 112 72 107 75 100L82 83L82 76L72 74C63 73 63 62 72 62L84 64Z"/>
+    </defs>
+    <use href="#biscuit" fill="#F3EDE2"/>
+    <use href="#biscuit" fill="#D6B187" fill-opacity=".36" stroke="#9B744B" stroke-width="2.3"/>
+    <!-- Piped icing follows the outside edge of the biscuit. -->
+    <path d="M91 59C86 56 85 51 88 46C91 41 97 40 102 43C108 47 106 55 101 58C97 61 99 66 104 65L112 62C116 61 116 64 113 66L103 72Q101 73 101 76V83L109 98Q111 104 106 102L97 91Q94 87 91 91L84 102Q79 108 78 102L85 85Q87 82 86 74Q86 72 83 72L72 70C68 70 68 66 72 66L84 68C89 68 95 62 91 59Z" stroke="#F3EDE2" stroke-width="1.65"/>
+    <g fill="#9B744B">
+      <circle cx="92" cy="49" r="1.2"/>
+      <circle cx="100" cy="49" r="1.2"/>
+    </g>
+    <path d="M92 54Q96 58 100 53" stroke="#9B744B" stroke-width="1.65"/>
+    <g fill="#AD6948">
+      <circle cx="94" cy="71" r="1.65"/>
+      <circle cx="94" cy="79" r="1.65"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Lower half of the split brioche -->
+  <path d="M17 82C38 87 88 75 111 65C117 70 111 85 102 92C87 102 51 109 34 103C24 100 17 93 17 82Z" fill="#D6B187" fill-opacity=".24" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M25 92C36 99 51 99 63 96" stroke="#9B744B" stroke-width="1.5"/>
+  <!-- Thin ham ribbons folded back over themselves -->
+  <g stroke="#AD6948">
+    <path d="M14 73C22 67 34 70 43 65C57 57 76 64 89 54C99 49 113 53 116 61C117 65 111 70 106 70C109 74 106 79 100 80C90 83 88 75 80 77C71 80 72 90 61 92C51 94 48 83 40 84C33 84 25 94 17 88C12 84 10 77 14 73Z" fill="#F3EDE2" stroke-width="2.2"/>
+    <path d="M14 73C22 67 34 70 43 65C57 57 76 64 89 54C99 49 113 53 116 61C117 65 111 70 106 70C109 74 106 79 100 80C90 83 88 75 80 77C71 80 72 90 61 92C51 94 48 83 40 84C33 84 25 94 17 88C12 84 10 77 14 73Z" fill="#D6B187" fill-opacity=".17" stroke="none"/>
+    <path d="M17 80C24 88 34 75 44 77C54 78 54 86 62 86C69 85 70 79 74 76M89 72C96 71 99 74 106 70" stroke-width="1.7"/>
+  </g>
+  <!-- Lobed arugula leaves show beneath the crown -->
+  <g stroke="#748365">
+    <path d="M17 67Q22 62 35 61L61 59C59 64 54 69 48 70L50 73C46 77 40 74 36 74Q34 79 26 80L27 75C22 77 17 76 14 73Q19 72 17 67Z" fill="#F3EDE2" stroke-width="2"/>
+    <path d="M17 67Q22 62 35 61L61 59C59 64 54 69 48 70L50 73C46 77 40 74 36 74Q34 79 26 80L27 75C22 77 17 76 14 73Q19 72 17 67Z" fill="#748365" fill-opacity=".18" stroke="none"/>
+    <path d="M65 60C79 57 99 51 109 48Q117 52 116 57L110 58Q113 62 108 64L100 64C98 69 93 70 88 68Q86 73 80 73L82 67L74 69Q74 64 65 65Z" fill="#F3EDE2" stroke-width="2"/>
+    <path d="M65 60C79 57 99 51 109 48Q117 52 116 57L110 58Q113 62 108 64L100 64C98 69 93 70 88 68Q86 73 80 73L82 67L74 69Q74 64 65 65Z" fill="#748365" fill-opacity=".18" stroke="none"/>
+    <path d="M27 73Q37 66 48 65M85 65Q96 59 106 57" stroke-width="1.4"/>
+  </g>
+  <!-- Glossy brioche dome, viewed slightly from above -->
+  <path d="M12 61C11 47 23 34 40 27C56 20 72 18 85 21C100 23 111 32 113 43C115 50 109 53 99 57C77 65 44 72 23 71C17 71 12 67 12 61Z" fill="#F3EDE2"/>
+  <path d="M12 61C11 47 23 34 40 27C56 20 72 18 85 21C100 23 111 32 113 43C115 50 109 53 99 57C77 65 44 72 23 71C17 71 12 67 12 61Z" fill="#D6B187" fill-opacity=".23" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M20 55C22 46 32 37 42 34M90 51q10-2 15-7" stroke="#9B744B" stroke-width="1.6"/>
+  <!-- Rosemary needles follow the curve of a single stem -->
+  <g stroke="#748365" stroke-width="1.7">
+    <path d="M41 52C51 44 68 40 84 32"/>
+    <path d="M48 47Q48 42 52 37Q52 42 48 47ZM50 46Q57 45 61 48Q55 48 50 46ZM56 44Q56 38 61 33Q60 39 56 44ZM59 43Q65 41 70 44Q65 45 59 43ZM65 40Q66 34 71 30Q70 35 65 40ZM69 39Q75 36 80 39Q74 41 69 39ZM75 36Q77 30 81 28Q80 32 75 36ZM79 35Q85 31 91 31Q86 35 79 35Z" fill="#748365" fill-opacity=".17"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Straw and cold foam -->
+  <path d="M48 35L57 13Q58 11 61 12Q64 13 63 15L54 37Z" fill="#D6B187" fill-opacity=".14" stroke="#9B744B" stroke-width="1.8"/>
+  <path d="M18 43C18 39 21 35 26 35C29 30 36 31 40 32C43 30 47 30 50 31M56 32C64 32 71 36 71 42" fill="#F3EDE2" stroke="#9B744B" stroke-width="2"/>
+  <path d="M46 36Q51 39 57 36" stroke="#9B744B" stroke-width="1.45"/>
+  <path d="M18 43C33 49 57 49 71 42C70 61 68 81 65 98C63 105 28 106 25 99C22 80 20 61 18 43Z" fill="#D6B187" fill-opacity=".11" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M20 54C32 59 41 53 49 55C56 57 60 61 70 54L65 98C62 104 30 104 25 99Z" fill="#D6B187" fill-opacity=".23"/>
+  <path d="M20 54C32 59 41 53 49 55C56 57 60 61 70 54" stroke="#AD6948" stroke-width="1.8"/>
+  <path d="M29 66L37 62Q39 61 40 63L43 70Q44 72 42 73L35 77Q33 78 32 76L28 69Q27 67 29 66Z" fill="#F3EDE2" fill-opacity=".65" stroke="#9B744B" stroke-width="1.55"/>
+  <path d="M30 68l4 6 4-2M52 63l6 2q2 1 1 3l-2 5" stroke="#9B744B" stroke-width="1.35"/>
+  <path d="M30 96C36 98 47 99 54 97" stroke="#9B744B" stroke-width="1.45"/>
+  <!-- Vanilla cookie, with a baked edge and a soft pool of icing -->
+  <g transform="rotate(-16 89 86)">
+    <path d="M66 76C70 64 81 60 93 62C108 63 116 74 115 88C115 102 104 112 90 112C74 112 62 102 63 89C62 83 64 80 66 76Z" fill="#F3EDE2"/>
+    <path d="M66 76C70 64 81 60 93 62C108 63 116 74 115 88C115 102 104 112 90 112C74 112 62 102 63 89C62 83 64 80 66 76Z" fill="#D6B187" fill-opacity=".24" stroke="#9B744B" stroke-width="2.3"/>
+    <path d="M69 84C69 80 73 78 75 74C79 68 84 70 89 68C96 66 100 71 104 74C110 78 107 83 109 88C110 94 104 97 101 101C97 105 92 102 87 104C80 106 78 100 73 98C68 95 70 90 69 84Z" fill="#F3EDE2" stroke="#9B744B" stroke-width="1.55"/>
+    <path d="M78 82l4-2M89 94l4 2M98 78l2 3" stroke="#AD6948" stroke-width="2.1"/>
+    <path d="M78 90l2 3M89 75l-1 3M99 90l3-2" stroke="#748365" stroke-width="2.1"/>
+    <path d="M88 85l3 2" stroke="#9B744B" stroke-width="1.9"/>
+  </g>
+</svg>

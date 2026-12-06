@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Broad mocha cup with a turned foot. -->
+  <g stroke="#AD6948" stroke-width="2.3">
+    <path d="M95 68C110 59 120 65 116 77C113 86 101 92 87 92M94 75C105 68 112 68 109 75C106 81 99 84 91 85"/>
+    <path d="M18 65C19 83 26 99 40 106C51 111 67 110 77 104C89 96 94 79 95 64C96 71 78 77 57 77C35 78 19 73 18 65Z" fill="#D6B187" fill-opacity=".17"/>
+    <path d="M18 65C17 58 35 52 56 51C76 50 94 55 95 64C96 71 78 77 57 77C35 78 19 73 18 65Z" fill="#D6B187" fill-opacity=".28"/>
+    <path d="M39 105Q40 111 48 112C58 114 71 112 76 105" stroke-width="1.8"/>
+  </g>
+  <!-- Three piped turns share one outer contour. -->
+  <path d="M28 64C28 59 33 55 40 53C37 47 42 42 50 40C50 35 54 32 60 30C65 28 67 25 66 22C77 26 79 34 72 41C81 43 85 48 80 54C93 60 89 68 78 71C65 75 43 74 33 70Q27 68 28 64Z" fill="#F3EDE2" stroke="#9B744B" stroke-width="2"/>
+  <path d="M58 43C64 44 69 43 72 41M40 53C47 58 61 58 72 54" stroke="#9B744B" stroke-width="1.7"/>
+  <!-- Striped cane planted in the left fold of the cream. -->
+  <g transform="translate(5 0) rotate(-9 44 51)">
+    <defs>
+      <path id="cane" d="M39 48V31C39 21 26 21 26 31V36C26 42 17 42 17 36V31C17 9 48 9 48 31V48Q44 51 39 48Z"/>
+      <clipPath id="cane-edge"><use href="#cane"/></clipPath>
+    </defs>
+    <use href="#cane" fill="#F3EDE2"/>
+    <g clip-path="url(#cane-edge)" fill="#AD6948">
+      <path d="M14 34L28 29L28 34L14 39Z"/>
+      <path d="M16 19Q24 16 31 24L27 28Q22 22 15 24Z"/>
+      <path d="M31 11Q39 16 38 25L34 24Q34 17 26 14Z"/>
+      <path d="M51 21L51 28L38 37V31Z"/>
+      <path d="M50 35L50 41L38 50V44Z"/>
+      <path d="M50 49L50 55L38 64V58Z"/>
+    </g>
+    <use href="#cane" stroke="#AD6948" stroke-width="2.2"/>
+    <path d="M47 49Q49 49 51 47" stroke="#9B744B" stroke-width="1.6"/>
+  </g>
+  <!-- A tapered ribbon of chocolate on the lowest turn. -->
+  <path d="M33 64C40 65 46 59 52 60C57 61 55 65 60 64C68 63 72 58 81 59C73 60 69 66 60 67C53 68 55 63 51 63C46 62 39 68 33 65Z" fill="#AD6948"/>
+</svg>
