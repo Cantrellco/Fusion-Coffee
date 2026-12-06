@@ -1,19 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 41L23 100C24 106 52 106 53 100L58 41" fill="#D6B187" fill-opacity=".26" stroke="#AD6948" stroke-width="2.3"/>
-  <path d="M26 62C33 66 43 66 50 62M27 80C34 84 42 84 49 80" stroke="#B59061" stroke-width="1.5"/>
-  <path d="M41 28L52 5" stroke="#AD6948" stroke-width="5.4"/>
-  <path d="M41 28L52 5" stroke="#F3EDE2" stroke-width="3.0000000000000004"/>
-  <path d="M18 41C16 30 28 25 38 25C48 25 60 30 58 41C48 47 28 47 18 41Z" fill="#F3EDE2" stroke="#AD6948" stroke-width="2.2"/>
-  <path d="M27 34C30 31 34 30 38 30" stroke="#B59061" stroke-width="1.5"/>
-  <path d="M111.8 80C111.9 81.5 111.9 83.1 111.5 84.5C111.1 85.9 110 87.2 109.5 88.5C108.9 89.9 108.7 91.4 108.1 92.7C107.5 94.1 106.9 95.6 105.9 96.7C104.9 97.8 103.4 98.4 102.2 99.3C100.9 100.1 99.8 101 98.6 101.8C97.4 102.7 96.3 103.9 94.9 104.5C93.5 105 91.9 104.9 90.4 105C88.9 105.1 87.5 104.9 86 105C84.5 105.1 83 105.7 81.5 105.5C80 105.4 78.5 104.8 77.2 104.2C75.9 103.5 74.8 102.4 73.5 101.6C72.2 100.9 70.7 100.5 69.5 99.7C68.3 98.8 67 97.9 66.1 96.7C65.3 95.5 65 93.8 64.3 92.5C63.7 91.2 62.8 90 62.1 88.7C61.5 87.4 60.6 86 60.4 84.5C60.1 83.1 60.6 81.5 60.8 80C60.9 78.5 61.1 77.1 61.2 75.6C61.4 74.2 61.1 72.5 61.6 71.1C62 69.7 63 68.4 63.9 67.2C64.8 66.1 66 65.1 66.9 63.9C67.8 62.8 68.3 61.2 69.4 60.2C70.4 59.2 71.8 58.3 73.1 57.7C74.5 57.1 76.1 57 77.5 56.5C78.9 56.1 80.1 55.2 81.6 54.8C83 54.4 84.5 53.9 86 54C87.5 54.1 88.9 54.9 90.4 55.3C91.8 55.7 93.2 55.9 94.7 56.2C96.1 56.6 97.8 56.7 99 57.4C100.3 58.2 101.2 59.5 102.3 60.6C103.3 61.7 104.2 62.8 105.2 63.9C106.2 65 107.7 65.8 108.5 67C109.3 68.2 109.7 69.8 110.1 71.2C110.4 72.7 110.3 74.2 110.6 75.7C110.9 77.1 111.6 78.5 111.8 80Z" fill="#D6B187" fill-opacity=".34" stroke="#9B744B" stroke-width="2.3"/>
-  <circle cx="86" cy="80" r="19" fill="#F3EDE2" stroke="#B59061" stroke-width="1.5"/>
-  <path d="M76 71L79 68" stroke="#AD6948" stroke-width="2.4"/>
-  <path d="M89 67L93 69" stroke="#748365" stroke-width="2.4"/>
-  <path d="M98 75L100 79" stroke="#AD6948" stroke-width="2.4"/>
-  <path d="M73 82L72 87" stroke="#748365" stroke-width="2.4"/>
-  <path d="M84 78L88 81" stroke="#9B744B" stroke-width="2.4"/>
-  <path d="M94 88L90 90" stroke="#AD6948" stroke-width="2.4"/>
-  <path d="M80 91L84 94" stroke="#748365" stroke-width="2.4"/>
-  <path d="M99 89L96 92" stroke="#9B744B" stroke-width="2.4"/>
-  <path d="M82 74L86 72" stroke="#9B744B" stroke-width="2.4"/>
+  <!-- Straw and cold foam -->
+  <path d="M48 35L57 13Q58 11 61 12Q64 13 63 15L54 37Z" fill="#D6B187" fill-opacity=".14" stroke="#9B744B" stroke-width="1.8"/>
+  <path d="M18 43C18 39 21 35 26 35C29 30 36 31 40 32C43 30 47 30 50 31M56 32C64 32 71 36 71 42" fill="#F3EDE2" stroke="#9B744B" stroke-width="2"/>
+  <path d="M46 36Q51 39 57 36" stroke="#9B744B" stroke-width="1.45"/>
+  <path d="M18 43C33 49 57 49 71 42C70 61 68 81 65 98C63 105 28 106 25 99C22 80 20 61 18 43Z" fill="#D6B187" fill-opacity=".11" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M20 54C32 59 41 53 49 55C56 57 60 61 70 54L65 98C62 104 30 104 25 99Z" fill="#D6B187" fill-opacity=".23"/>
+  <path d="M20 54C32 59 41 53 49 55C56 57 60 61 70 54" stroke="#AD6948" stroke-width="1.8"/>
+  <path d="M29 66L37 62Q39 61 40 63L43 70Q44 72 42 73L35 77Q33 78 32 76L28 69Q27 67 29 66Z" fill="#F3EDE2" fill-opacity=".65" stroke="#9B744B" stroke-width="1.55"/>
+  <path d="M30 68l4 6 4-2M52 63l6 2q2 1 1 3l-2 5" stroke="#9B744B" stroke-width="1.35"/>
+  <path d="M30 96C36 98 47 99 54 97" stroke="#9B744B" stroke-width="1.45"/>
+  <!-- Vanilla cookie, with a baked edge and a soft pool of icing -->
+  <g transform="rotate(-16 89 86)">
+    <path d="M66 76C70 64 81 60 93 62C108 63 116 74 115 88C115 102 104 112 90 112C74 112 62 102 63 89C62 83 64 80 66 76Z" fill="#F3EDE2"/>
+    <path d="M66 76C70 64 81 60 93 62C108 63 116 74 115 88C115 102 104 112 90 112C74 112 62 102 63 89C62 83 64 80 66 76Z" fill="#D6B187" fill-opacity=".24" stroke="#9B744B" stroke-width="2.3"/>
+    <path d="M69 84C69 80 73 78 75 74C79 68 84 70 89 68C96 66 100 71 104 74C110 78 107 83 109 88C110 94 104 97 101 101C97 105 92 102 87 104C80 106 78 100 73 98C68 95 70 90 69 84Z" fill="#F3EDE2" stroke="#9B744B" stroke-width="1.55"/>
+    <path d="M78 82l4-2M89 94l4 2M98 78l2 3" stroke="#AD6948" stroke-width="2.1"/>
+    <path d="M78 90l2 3M89 75l-1 3M99 90l3-2" stroke="#748365" stroke-width="2.1"/>
+    <path d="M88 85l3 2" stroke="#9B744B" stroke-width="1.9"/>
+  </g>
 </svg>

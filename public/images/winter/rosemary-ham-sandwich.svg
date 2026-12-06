@@ -1,12 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M26 86C26 84 28 83 31 83H97C100 83 102 84 102 86C102 97 97 104 89 104H39C31 104 26 97 26 86Z" fill="#D6B187" fill-opacity=".30" stroke="#9B744B" stroke-width="2.3"/>
-  <path d="M36 96C46 99 78 99 90 96" stroke="#B59061" stroke-width="1.5"/>
-  <path d="M21 76C26 72 30 80 37 78C44 76 47 82 54 79C61 76 65 83 72 80C79 77 83 83 90 80C95 78 101 80 107 76C109 82 105 88 99 87H31C25 88 19 83 21 76Z" fill="#AD6948" fill-opacity=".20" stroke="#AD6948" stroke-width="2.1"/>
-  <path d="M27 66H99C104 66 108 70 109 79C104 75 100 74 96 74H29C25 74 23 66 27 66Z" fill="#C39550" fill-opacity=".22" stroke="#B59061" stroke-width="2.1"/>
-  <path d="M20 60C18 54 25 51 30 54C33 49 40 49 43 53C47 48 56 49 58 54C63 50 70 51 72 55C77 51 85 53 86 57C91 53 99 55 99 61C104 58 110 62 106 67C100 70 28 70 22 67C18 65 18 62 20 60Z" fill="#748365" fill-opacity=".14" stroke="#748365" stroke-width="1.9"/>
-  <path d="M32 62L39 58M52 63L58 58M72 62L77 57M90 63L96 59" stroke="#748365" stroke-width="1.4"/>
-  <path d="M22 54C20 36 38 24 64 24C90 24 108 36 106 54C106 58 102 60 98 60H30C26 60 22 58 22 54Z" fill="#D6B187" fill-opacity=".30" stroke="#9B744B" stroke-width="2.3"/>
-  <path d="M33 41C39 33 49 30 59 29" stroke="#B59061" stroke-width="1.8"/>
-  <path d="M50 36Q68 26 92 36" stroke="#748365" stroke-width="1.8"/>
-  <path d="M53.7 34.2L59.4 36.2M53.7 34.2L56.2 28.7M57.4 32.8L62.9 35.2M57.4 32.8L60.6 27.7M61.3 31.8L66.5 34.6M61.3 31.8L65 27.2M65.4 31.2L70.2 34.4M65.4 31.2L69.5 27.2M69.5 31L74 34.5M69.5 31L74 27.5M73.8 31.2L77.9 35M73.8 31.2L78.6 28.3M78.1 31.8L82 35.8M78.1 31.8L83.2 29.4M82.6 32.8L86.2 37M82.6 32.8L87.8 30.9M87.3 34.2L90.5 38.5M87.3 34.2L92.5 32.8" stroke="#748365" stroke-width="1.6"/>
+  <!-- Lower half of the split brioche -->
+  <path d="M17 82C38 87 88 75 111 65C117 70 111 85 102 92C87 102 51 109 34 103C24 100 17 93 17 82Z" fill="#D6B187" fill-opacity=".24" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M25 92C36 99 51 99 63 96" stroke="#9B744B" stroke-width="1.5"/>
+  <!-- Thin ham ribbons folded back over themselves -->
+  <g stroke="#AD6948">
+    <path d="M14 73C22 67 34 70 43 65C57 57 76 64 89 54C99 49 113 53 116 61C117 65 111 70 106 70C109 74 106 79 100 80C90 83 88 75 80 77C71 80 72 90 61 92C51 94 48 83 40 84C33 84 25 94 17 88C12 84 10 77 14 73Z" fill="#F3EDE2" stroke-width="2.2"/>
+    <path d="M14 73C22 67 34 70 43 65C57 57 76 64 89 54C99 49 113 53 116 61C117 65 111 70 106 70C109 74 106 79 100 80C90 83 88 75 80 77C71 80 72 90 61 92C51 94 48 83 40 84C33 84 25 94 17 88C12 84 10 77 14 73Z" fill="#D6B187" fill-opacity=".17" stroke="none"/>
+    <path d="M17 80C24 88 34 75 44 77C54 78 54 86 62 86C69 85 70 79 74 76M89 72C96 71 99 74 106 70" stroke-width="1.7"/>
+  </g>
+  <!-- Lobed arugula leaves show beneath the crown -->
+  <g stroke="#748365">
+    <path d="M17 67Q22 62 35 61L61 59C59 64 54 69 48 70L50 73C46 77 40 74 36 74Q34 79 26 80L27 75C22 77 17 76 14 73Q19 72 17 67Z" fill="#F3EDE2" stroke-width="2"/>
+    <path d="M17 67Q22 62 35 61L61 59C59 64 54 69 48 70L50 73C46 77 40 74 36 74Q34 79 26 80L27 75C22 77 17 76 14 73Q19 72 17 67Z" fill="#748365" fill-opacity=".18" stroke="none"/>
+    <path d="M65 60C79 57 99 51 109 48Q117 52 116 57L110 58Q113 62 108 64L100 64C98 69 93 70 88 68Q86 73 80 73L82 67L74 69Q74 64 65 65Z" fill="#F3EDE2" stroke-width="2"/>
+    <path d="M65 60C79 57 99 51 109 48Q117 52 116 57L110 58Q113 62 108 64L100 64C98 69 93 70 88 68Q86 73 80 73L82 67L74 69Q74 64 65 65Z" fill="#748365" fill-opacity=".18" stroke="none"/>
+    <path d="M27 73Q37 66 48 65M85 65Q96 59 106 57" stroke-width="1.4"/>
+  </g>
+  <!-- Glossy brioche dome, viewed slightly from above -->
+  <path d="M12 61C11 47 23 34 40 27C56 20 72 18 85 21C100 23 111 32 113 43C115 50 109 53 99 57C77 65 44 72 23 71C17 71 12 67 12 61Z" fill="#F3EDE2"/>
+  <path d="M12 61C11 47 23 34 40 27C56 20 72 18 85 21C100 23 111 32 113 43C115 50 109 53 99 57C77 65 44 72 23 71C17 71 12 67 12 61Z" fill="#D6B187" fill-opacity=".23" stroke="#9B744B" stroke-width="2.3"/>
+  <path d="M20 55C22 46 32 37 42 34M90 51q10-2 15-7" stroke="#9B744B" stroke-width="1.6"/>
+  <!-- Rosemary needles follow the curve of a single stem -->
+  <g stroke="#748365" stroke-width="1.7">
+    <path d="M41 52C51 44 68 40 84 32"/>
+    <path d="M48 47Q48 42 52 37Q52 42 48 47ZM50 46Q57 45 61 48Q55 48 50 46ZM56 44Q56 38 61 33Q60 39 56 44ZM59 43Q65 41 70 44Q65 45 59 43ZM65 40Q66 34 71 30Q70 35 65 40ZM69 39Q75 36 80 39Q74 41 69 39ZM75 36Q77 30 81 28Q80 32 75 36ZM79 35Q85 31 91 31Q86 35 79 35Z" fill="#748365" fill-opacity=".17"/>
+  </g>
 </svg>

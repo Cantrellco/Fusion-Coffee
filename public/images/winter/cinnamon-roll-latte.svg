@@ -1,14 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M53 56A31 24 0 0 0 115 56L115 67A31 24 0 0 1 53 67Z" fill="#D6B187" fill-opacity=".30" stroke="#9B744B" stroke-width="2.3"/>
-  <path d="M57 64C65 72 75 76 83 77M111 63C107 70 101 75 95 77" stroke="#B59061" stroke-width="1.5"/>
-  <ellipse cx="84" cy="56" rx="31" ry="24" fill="#D6B187" fill-opacity=".34" stroke="#9B744B" stroke-width="2.3"/>
-  <path d="M82.2 55.3L82.1 55L82.1 54.6L82.2 54.3L82.4 53.9L82.7 53.5L83.1 53.2L83.7 52.9L84.3 52.7L84.9 52.5L85.7 52.4L86.5 52.5L87.3 52.6L88.1 52.9L88.9 53.2L89.6 53.7L90.2 54.3L90.8 55L91.2 55.8L91.4 56.6L91.5 57.5L91.4 58.4L91.2 59.3L90.7 60.3L90 61.1L89.1 61.9L88.1 62.7L86.9 63.3L85.5 63.7L84 64L82.5 64.2L80.9 64.1L79.2 63.9L77.6 63.4L76.1 62.8L74.7 62L73.4 61L72.3 59.8L71.4 58.5L70.8 57.1L70.5 55.6L70.4 54L70.6 52.4L71.2 50.9L72.1 49.3L73.3 47.9L74.7 46.6L76.5 45.4L78.4 44.5L80.6 43.8L82.9 43.3L85.4 43.1L87.8 43.2L90.3 43.5L92.8 44.2L95.1 45.1L97.2 46.3L99.1 47.8L100.8 49.5L102.1 51.4L103.1 53.5L103.6 55.6L103.8 57.9L103.5 60.2L102.7 62.4L101.6 64.6L100 66.6L98 68.5L95.6 70.1L93 71.5L90 72.6L86.9 73.3L83.6 73.6L80.2 73.6L76.8 73.2L73.5 72.4L70.4 71.3L67.4 69.7L64.8 67.8L62.5 65.6L60.7 63.2L59.3 60.5L58.4 57.7L58.1 54.8L58.3 51.8L59.1 48.9L60.4 46L62.3 43.3L64.8 40.9L67.7 38.7L71 36.8" stroke="#AD6948" stroke-width="2.3"/>
-  <path d="M60 54C68 47 74 60 83 52S98 61 108 51" stroke="#AD6948" stroke-width="5"/>
-  <path d="M60 54C68 47 74 60 83 52S98 61 108 51" stroke="#F3EDE2" stroke-width="2.6"/>
-  <path d="M78 64C86 60 92 70 101 64" stroke="#AD6948" stroke-width="5"/>
-  <path d="M78 64C86 60 92 70 101 64" stroke="#F3EDE2" stroke-width="2.6"/>
-  <path d="M14 72L19 104C20 111 52 111 53 104L58 72" fill="#D6B187" fill-opacity="0.28" stroke="#AD6948" stroke-width="2.3"/>
-  <path d="M56.5 82C70 77 69 96 51.5 97" stroke="#AD6948" stroke-width="2.2"/>
-  <path d="M23 94.4C28 100.4 44 100.4 49 94.4" stroke="#B59061" stroke-width="1.6"/>
-  <ellipse cx="36" cy="72" rx="22" ry="5.5" fill="#F3EDE2" stroke="#AD6948" stroke-width="2.2"/>
+  <!-- Latte, with a pulled heart in the milk -->
+  <g stroke="#AD6948" stroke-width="2.3">
+    <path d="M77 43C87 38 95 42 95 51C95 53 94 55 93 57M78 49C84 45 89 46 89 51C89 54 87 56 85 58"/>
+    <path d="M12 41C13 59 19 77 34 82C42 85 53 85 60 82C63 75 69 68 76 60C78 54 79 46 79 41C80 47 64 52 45 52C26 53 12 48 12 41" fill="#D6B187" fill-opacity=".15"/>
+    <path d="M12 41C12 34 27 29 45 29C64 28 79 33 79 40C80 47 64 52 45 52C26 53 12 48 12 41Z" fill="#D6B187" fill-opacity=".24"/>
+  </g>
+  <path d="M29 40C30 35 39 34 44 37C47 32 58 33 59 37C61 42 51 45 47 48C41 45 28 45 29 40Z" fill="#F3EDE2"/>
+  <path d="M35 39C38 38 42 39 46 41C48 38 51 37 54 37" stroke="#9B744B" stroke-width="1.4"/>
+  <path d="M31 81Q31 86 38 87Q47 89 54 87Q58 86 59 83" stroke="#AD6948" stroke-width="1.8"/>
+  <!-- Cut face and baked edge of the roll -->
+  <path d="M60 78C62 68 72 60 85 58C99 55 110 60 114 70C120 83 111 95 97 101C83 107 67 103 61 94C58 89 58 84 60 78Z" fill="#F3EDE2"/>
+  <g stroke="#9B744B">
+    <path d="M59 84C59 95 64 104 74 108C86 113 102 110 111 102C118 96 119 88 115 81L110 73" fill="#D6B187" fill-opacity=".24" stroke-width="2.3"/>
+    <path d="M60 78C62 68 72 60 85 58C99 55 110 60 114 70C120 83 111 95 97 101C83 107 67 103 61 94C58 89 58 84 60 78Z" fill="#D6B187" fill-opacity=".26" stroke-width="2.3"/>
+  </g>
+  <path d="M60 86C61 79 64 72 72 68C84 61 99 61 105 70C111 79 103 90 92 94C81 98 70 94 71 85C72 77 83 71 91 72C99 72 102 80 96 85C92 89 83 89 82 85C81 82 85 79 89 80" stroke="#AD6948" stroke-width="2.15"/>
+  <path d="M79 106q4 2 9 1M107 99l2-2" stroke="#9B744B" stroke-width="1.35"/>
+  <!-- Short ribbons of icing follow the slope of the crust -->
+  <path d="M64 77C68 74 71 80 74 78C78 77 77 69 81 68C84 67 85 71 89 69L89 71C85 74 82 70 81 72C79 75 80 81 75 83C71 85 68 78 65 80Z" fill="#F3EDE2"/>
+  <path d="M65 80C69 77 71 84 75 83C80 82 79 74 82 71" stroke="#9B744B" stroke-width="1.3"/>
+  <path d="M96 93C98 91 100 94 103 90C105 88 104 83 108 82L112 81" stroke="#F3EDE2" stroke-width="2.4"/>
 </svg>
